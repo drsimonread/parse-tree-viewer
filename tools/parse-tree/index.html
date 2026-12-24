@@ -428,23 +428,16 @@
       }
 
 
-      function themeColour(name, fallback){
-	  const v=getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-	  return v || fallback;
-      }
-
       function buildDrawioXml(root){
 	  // An uncompressed draw.io (diagrams.net) file: one vertex per node, placed where the
 	  // SVG rendering puts it, and one plain edge per parent-child link, so the diagram
-	  // can be edited further in draw.io.
+	  // can be edited further in draw.io. It always uses the default theme's colours,
+	  // whichever theme is on screen, so exports look the same for everyone.
 	  const {NODE_W,NODE_H}=computeLayout(root);
 	  const TERM_R=Math.max(18, Math.min(26, NODE_H/2+4));
-	  const ntFill=themeColour("--nt-fill","#e8f0fe"), ntStroke=themeColour("--nt-stroke","#174ea6");
-	  const tFill=themeColour("--t-fill","#fff4e5"), tStroke=themeColour("--t-stroke","#b06000");
-	  const line=themeColour("--line","#222"), fg=themeColour("--fg","#111");
-	  // The page colour matches the box the on-screen tree is drawn in, so outlines and
-	  // edges keep the same contrast in draw.io as they have here.
-	  const background=themeColour("--surface","#ffffff");
+	  const ntFill="#e8f0fe", ntStroke="#174ea6";
+	  const tFill="#fff4e5", tStroke="#b06000";
+	  const line="#222222", fg="#111111";
 	  const font="fontFamily=Helvetica;fontSize=14;fontColor="+fg+";";
 
 	  const cells=[];
@@ -475,7 +468,7 @@
 	  return `<?xml version="1.0" encoding="UTF-8"?>
 <mxfile host="parse-tree-viewer" type="device">
   <diagram name="Parse tree" id="parse-tree">
-    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" background="${background}" math="0" shadow="0">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
     <mxCell id="0"/>
     <mxCell id="1" parent="0"/>
